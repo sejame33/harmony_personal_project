@@ -88,6 +88,22 @@ body {
   letter-spacing: 0px;
 }
 
+.nav a.nav-download {
+  position: relative;
+}
+
+.nav a.nav-download::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2c8fff;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -633,14 +649,17 @@ body {
 
 .mobile-card-desc {
   position: absolute;
-  left: 50%;
+  left: 20px;
+  right: 20px;
   bottom: 65px;
-  max-width: 82%;
+  width: auto;
+  max-width: none;
   color: #8d8d8d;
   font-size: 16px;
   line-height: 1.2;
+  text-align: center;
   opacity: 0;
-  transform: translate(-50%, 18px);
+  transform: translateY(18px);
   transition:
     opacity 0.35s ease,
     transform 0.35s ease;
@@ -677,7 +696,7 @@ body {
 .mobile-card:hover .mobile-card-desc,
 .mobile-card:focus-within .mobile-card-desc {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translateY(0);
 }
 
 .mobile-card.is-visible {
@@ -888,6 +907,8 @@ body {
 }
 
 .contact-shell {
+  width: min(100% - 80px, 1720px);
+  margin: 0 auto;
   min-height: 100%;
   height: 100%;
   display: flex;
@@ -1045,7 +1066,10 @@ body {
   }
 
   .mobile-card-desc {
-    max-width: 84%;
+    left: 18px;
+    right: 18px;
+    width: auto;
+    max-width: none;
     bottom: 52px;
   }
 
@@ -1219,7 +1243,10 @@ body {
 
   .mobile-card-desc {
     bottom: 28px;
-    max-width: 78%;
+    left: 14px;
+    right: 14px;
+    width: auto;
+    max-width: none;
     font-size: 12px;
   }
 
